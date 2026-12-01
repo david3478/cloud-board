@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: board
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: myserver02
+      initContainers:
+        - name: wait-for-db
+          image: docker.io/library/postgres:16-alpine
+          imagePullPolicy: Never
+          command: [sh, -c, 'until pg_isready -h postgres -U board -d board; do sleep 2; done']
+      containers:
+        - name: backend
+          image: docker.io/library/cloud-board-backend:demo-v1
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
+          env:
+            - name: DB_URL
+              value: jdbc:postgresql://postgres:5432/board
+            - name: DB_USER
+              value: board
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: board-db
+                  key: password
+          readinessProbe:
+            httpGet:
+              path: /api/posts
+              port: 8080
+            periodSeconds: 3
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+  namespace: board
+spec:
+  selector:
+    app: backend
+  ports:
+    - port: 8080

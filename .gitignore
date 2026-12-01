@@ -1,0 +1,6 @@
+.env
+.env.*
+*.tar
+target/
+.idea/
+.vscode/

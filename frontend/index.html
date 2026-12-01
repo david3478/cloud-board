@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>클라우드 게시판</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.55 system-ui, sans-serif; background: #f5f7fa; color: #182338; }
+main { max-width: 740px; margin: 36px auto; padding: 0 18px; }
+form, article { background: white; border: 1px solid #dce3ed; border-radius: 10px; padding: 18px; margin-bottom: 12px; }
+label { display: block; margin: 8px 0; }
+input, textarea { display: block; width: 100%; padding: 9px; font: inherit; border: 1px solid #8794a8; border-radius: 5px; }
+button { font: inherit; padding: 5px 12px; cursor: pointer; margin-right: 8px; }
+h3 { margin: 0; overflow-wrap: anywhere; }
+article p { white-space: pre-wrap; overflow-wrap: anywhere; }
+#status { min-height: 1.6em; }
+</style>
+<script src="/board.js" defer></script>
+</head>
+<body>
+<main>
+<h1>클라우드 게시판</h1>
+<form id="editor">
+  <h2 id="editor-title">새 게시글</h2>
+  <label>제목 <input id="title" required maxlength="120"></label>
+  <label>본문 <textarea id="body" required rows="4" maxlength="10000"></textarea></label>
+  <button id="save" type="submit">작성</button>
+  <button id="cancel" type="button" hidden>취소</button>
+</form>
+<p id="status" role="status"></p>
+<h2>게시글 목록</h2>
+<section id="posts" aria-label="게시글 목록"></section>
+</main>
+</body>
+</html>
