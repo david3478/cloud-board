@@ -4,11 +4,11 @@ resources:
   - ../k8s
 images:
   - name: docker.io/library/cloud-board-backend
-    newName: ghcr.io/your-account/cloud-board/backend
-    newTag: replace-with-build-commit
+    newName: ghcr.io/david3478/cloud-board/backend
+    newTag: "4d02a19718d7a81987c89dfb612b4db26944720e"
   - name: docker.io/library/cloud-board-frontend
-    newName: ghcr.io/your-account/cloud-board/frontend
-    newTag: replace-with-build-commit
+    newName: ghcr.io/david3478/cloud-board/frontend
+    newTag: "4d02a19718d7a81987c89dfb612b4db26944720e"
 patches:
   - target:
       kind: Deployment
